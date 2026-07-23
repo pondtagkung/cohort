@@ -16,12 +16,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         let offset = 5;
-        let systemName = 'ระบบปกติ (+5)';
 
-        // เช็คว่าเป็นระบบ ม.ศ. หรือไม่ (ปี 2503 - 2526)
-        if (entryYear >= 2503 && entryYear <= 2526) {
+        // ปี 2475-2478 เรียน 8 ปี (offset +7)
+        if (entryYear >= 2475 && entryYear <= 2478) {
+            offset = 7;
+        }
+        // ปี 2503-2526 ระบบ ม.ศ. (offset +4)
+        else if (entryYear >= 2503 && entryYear <= 2526) {
             offset = 4;
-            systemName = 'ระบบ ม.ศ. (+4)';
         }
 
         // คำนวณรุ่นตามสูตร: รุ่น = ((ปีการศึกษาที่เข้า + offset) - ชั้นที่เรียนมาแล้ว) - 2447
