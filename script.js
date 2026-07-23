@@ -6,18 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const cohortResult = document.getElementById('cohortResult');
 
     calculateBtn.addEventListener('click', () => {
-        const gradeValue = gradeLevelSelect.value;
-        let studiedYears = 0;
-        let isMS = false;
-
-        if (gradeValue.startsWith('ms')) {
-            isMS = true;
-            studiedYears = parseInt(gradeValue.replace('ms', ''), 10) - 1;
-        } else {
-            studiedYears = parseInt(gradeValue.replace('m', ''), 10) - 1;
-        }
-
         const entryYear = parseInt(entryYearInput.value, 10);
+        const studiedYears = parseInt(gradeLevelSelect.value, 10);
 
         if (isNaN(entryYear) || entryYear < 2400 || entryYear > 2600) {
             alert('กรุณากรอกปีการศึกษาเป็น พ.ศ. ให้ถูกต้อง (เช่น 2535, 2515)');
