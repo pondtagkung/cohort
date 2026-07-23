@@ -31,12 +31,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (entryYear >= 2475 && entryYear <= 2478) {
             offset = 7;
         }
-        // ปี 2503-2526 ระบบ ม.ศ. (ถ้าเข้าเรียน ม.1-6 ให้คง offset 5 ตามปกติ)
+        // ปี 2503-2526 ระบบ ม.ศ. 
         else if (entryYear >= 2503 && entryYear <= 2526) {
-            if (isMS) {
-                offset = 4;
+            if (studiedYears === 0) {
+                // เข้าเรียน ม.1 หรือ ม.ศ.1 ไม่ต้องลบ 1 ปี
+                offset = 5;
             } else {
-                offset = 5; // เข้าเรียน ม.1 ในช่วง 2503-2526 ไม่ต้องลบ 1 ปี
+                offset = 4;
             }
         }
 
