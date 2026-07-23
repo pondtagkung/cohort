@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ระบบคำนวณรุ่นจบการศึกษา คำนวณได้ทั้งระบบ ม. และ ม.ศ. พร้อมหน้าจอสวยงาม">
+    <title>Cohort Calculator | ระบบคำนวณรุ่นจบ</title>
+    <!-- Google Fonts: Prompt for Thai language support -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="glass-container">
+        <div class="header">
+            <img src="logo.png" alt="โลโก้สมาคมศิษย์เก่าวิสุทธรังษี" class="logo">
+            <h1>ระบบคำนวณรุ่นจบ</h1>
+            <p>คำนวณรุ่นจบการศึกษาของคุณได้อย่างง่ายดาย</p>
+        </div>
+
+        <div class="form-group">
+            <label for="entryYear">ปีการศึกษาที่เข้า (พ.ศ.)</label>
+            <input type="number" id="entryYear" placeholder="เช่น 2535, 2515" required>
+        </div>
+
+        <div class="form-group">
+            <label for="gradeLevel">ชั้นปีที่เข้าศึกษา</label>
+            <select id="gradeLevel">
+                <option value="0">ม.1 / ม.ศ.1</option>
+                <option value="1">ม.2 / ม.ศ.2</option>
+                <option value="2">ม.3 / ม.ศ.3</option>
+                <option value="3">ม.4 / ม.ศ.4</option>
+                <option value="4">ม.5 / ม.ศ.5</option>
+                <option value="5">ม.6</option>
+            </select>
+        </div>
+
+        <button id="calculateBtn" class="btn-primary">
+            <span>คำนวณรุ่นจบ</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+
+        <div id="resultCard" class="result-card hidden">
+            <p class="result-title">คุณคือศิษย์เก่ารุ่นที่</p>
+            <h2 id="cohortResult" class="result-value">93</h2>
+            <p id="calculationDetails" class="result-details">สูตรการคำนวณ</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
