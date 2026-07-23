@@ -6,8 +6,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const cohortResult = document.getElementById('cohortResult');
 
     calculateBtn.addEventListener('click', () => {
+        const gradeValue = gradeLevelSelect.value;
+        let studiedYears = 0;
+        let isMS = false;
+
+        if (gradeValue.startsWith('ms')) {
+            isMS = true;
+            studiedYears = parseInt(gradeValue.replace('ms', ''), 10) - 1;
+        } else {
+            studiedYears = parseInt(gradeValue.replace('m', ''), 10) - 1;
+        }
+
         const entryYear = parseInt(entryYearInput.value, 10);
-        const studiedYears = parseInt(gradeLevelSelect.value, 10);
 
         if (isNaN(entryYear) || entryYear < 2400 || entryYear > 2600) {
             alert('กรุณากรอกปีการศึกษาเป็น พ.ศ. ให้ถูกต้อง (เช่น 2535, 2515)');
@@ -21,9 +31,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (entryYear >= 2475 && entryYear <= 2478) {
             offset = 7;
         }
-        // ปี 2503-2526 ระบบ ม.ศ. (offset +4)
+        // ปี 2503-2526 ระบบ ม.ศ. (ถ้าเข้าเรียน ม.1-6 ให้คง offset 5 ตามปกติ)
         else if (entryYear >= 2503 && entryYear <= 2526) {
-            offset = 4;
+            if (isMS) {
+                offset = 4;
+            } else {
+                offset = 5; // เข้าเรียน ม.1 ในช่วง 2503-2526 ไม่ต้องลบ 1 ปี
+            }
         }
 
         // คำนวณรุ่นตามสูตร: รุ่น = ((ปีการศึกษาที่เข้า + offset) - ชั้นที่เรียนมาแล้ว) - 2447
