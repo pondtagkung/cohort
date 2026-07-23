@@ -4,7 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const gradeLevelSelect = document.getElementById('gradeLevel');
     const resultCard = document.getElementById('resultCard');
     const cohortResult = document.getElementById('cohortResult');
-    const calculationDetails = document.getElementById('calculationDetails');
 
     calculateBtn.addEventListener('click', () => {
         const entryYear = parseInt(entryYearInput.value, 10);
@@ -30,7 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // อัปเดต UI
         cohortResult.textContent = cohort;
-        calculationDetails.textContent = `คำนวณจาก: ((${entryYear} + ${offset}) - ${studiedYears}) - 2447 [${systemName}]`;
 
         // แสดงผลลัพธ์พร้อม Animation
         if (resultCard.classList.contains('hidden')) {
